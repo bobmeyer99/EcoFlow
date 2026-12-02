@@ -1,0 +1,215 @@
+{
+  "editors": [
+    {
+      "id": "ED_CONTROLLER_ST",
+      "ranges": [
+        {
+          "subset": "0,1",
+          "uom": "25",
+          "names": {
+            "0": "Not Connected",
+            "1": "Connected"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ef_percent",
+      "ranges": [
+        {
+          "uom": "51",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "prec": 0
+        }
+      ]
+    },
+    {
+      "id": "ef_watts",
+      "ranges": [
+        {
+          "uom": "73",
+          "min": 0,
+          "max": 20000,
+          "step": 1,
+          "prec": 0
+        }
+      ]
+    },
+    {
+      "id": "ef_minutes",
+      "ranges": [
+        {
+          "uom": "45",
+          "min": 0,
+          "max": 99999,
+          "step": 1,
+          "prec": 0
+        }
+      ]
+    },
+    {
+      "id": "ef_onoff",
+      "ranges": [
+        {
+          "uom": "25",
+          "subset": "0,1",
+          "names": {
+            "0": "Off",
+            "1": "On"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ef_online",
+      "ranges": [
+        {
+          "uom": "25",
+          "subset": "0,1",
+          "names": {
+            "0": "Offline",
+            "1": "Online"
+          }
+        }
+      ]
+    }
+  ],
+  "nodedefs": [
+    {
+      "id": "controller",
+      "name": "EcoFlow",
+      "properties": [
+        {
+          "id": "ST",
+          "name": "Status",
+          "editor": "ED_CONTROLLER_ST"
+        }
+      ],
+      "cmds": {
+        "sends": [],
+        "accepts": [
+          {
+            "id": "DISCOVER",
+            "name": "Discover",
+            "native": "false",
+            "parameters": []
+          }
+        ]
+      },
+      "links": {
+        "ctl": [],
+        "rsp": []
+      }
+    },
+    {
+      "id": "ecoflow_unit",
+      "name": "EcoFlow Power Station",
+      "properties": [
+        {
+          "id": "ST",
+          "name": "Battery Level",
+          "editor": "ef_percent"
+        },
+        {
+          "id": "CPW",
+          "name": "Output Power",
+          "editor": "ef_watts"
+        },
+        {
+          "id": "IN_WATTS",
+          "name": "Input Power",
+          "editor": "ef_watts"
+        },
+        {
+          "id": "SOLAR_WATTS",
+          "name": "Solar Input",
+          "editor": "ef_watts"
+        },
+        {
+          "id": "CHG_TIME",
+          "name": "Time to Full",
+          "editor": "ef_minutes"
+        },
+        {
+          "id": "DSG_TIME",
+          "name": "Time to Empty",
+          "editor": "ef_minutes"
+        },
+        {
+          "id": "AC_OUT",
+          "name": "AC Output",
+          "editor": "ef_onoff"
+        },
+        {
+          "id": "USB_OUT",
+          "name": "USB Output",
+          "editor": "ef_onoff"
+        },
+        {
+          "id": "DC_OUT",
+          "name": "12V DC Output",
+          "editor": "ef_onoff"
+        },
+        {
+          "id": "ONLINE",
+          "name": "Connection",
+          "editor": "ef_online"
+        }
+      ],
+      "cmds": {
+        "sends": [],
+        "accepts": [
+          {
+            "id": "ACON",
+            "name": "AC Output On",
+            "native": "false",
+            "parameters": []
+          },
+          {
+            "id": "ACOFF",
+            "name": "AC Output Off",
+            "native": "false",
+            "parameters": []
+          },
+          {
+            "id": "USBON",
+            "name": "USB Output On",
+            "native": "false",
+            "parameters": []
+          },
+          {
+            "id": "USBOFF",
+            "name": "USB Output Off",
+            "native": "false",
+            "parameters": []
+          },
+          {
+            "id": "DCON",
+            "name": "12V DC Output On",
+            "native": "false",
+            "parameters": []
+          },
+          {
+            "id": "DCOFF",
+            "name": "12V DC Output Off",
+            "native": "false",
+            "parameters": []
+          },
+          {
+            "id": "QUERY",
+            "name": "Query",
+            "native": "false",
+            "parameters": []
+          }
+        ]
+      },
+      "links": {
+        "ctl": [],
+        "rsp": []
+      }
+    }
+  ],
+  "linkdefs": []
+}

@@ -1,0 +1,25 @@
+# Runtime / local files -- never publish
+.venv/
+__pycache__/
+*.pyc
+logs/
+persist/
+data/
+svc.pid
+*.lock
+*.pid
+*.log
+*.key
+*.cert
+*.pem
+*.crt
+.iox_env
+.vscode/
+dist/
+
+# Local working files (not part of the plugin package)
+server_entry.json
+sources.md
+context.md
+generation_inputs.json
+tests/
