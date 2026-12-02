@@ -1,7 +1,7 @@
 """EcoFlow power-station node (Delta 2 and Delta Max).
 
 Reading names and command formats come from the Apache-2.0 tolwi/hassio-ecoflow-cloud
-device docs (DELTA_2.md, DELTA_MAX.md). They have not been tested against a real account yet.
+device docs (DELTA_2.md, DELTA_MAX.md).
 """
 
 from __future__ import annotations
@@ -83,6 +83,13 @@ def _num(q, keys):
     return None
 
 
+def split_minutes(v):
+    """Split a number of minutes into (hours, minutes), e.g. 10494 -> (174, 54).
+    Negative values are treated as 0."""
+    total = max(0, int(round(v)))
+    return total // 60, total % 60
+
+
 class EcoFlowUnit(udi_interface.Node):
     id = "ecoflow_unit"
     drivers = [
@@ -90,8 +97,10 @@ class EcoFlowUnit(udi_interface.Node):
         {"driver": "CPW", "value": 0, "uom": 73},
         {"driver": "IN_WATTS", "value": 0, "uom": 73},
         {"driver": "SOLAR_WATTS", "value": 0, "uom": 73},
-        {"driver": "CHG_TIME", "value": 0, "uom": 45},
-        {"driver": "DSG_TIME", "value": 0, "uom": 45},
+        {"driver": "CHG_HOURS", "value": 0, "uom": 20},
+        {"driver": "CHG_MINS", "value": 0, "uom": 45},
+        {"driver": "DSG_HOURS", "value": 0, "uom": 20},
+        {"driver": "DSG_MINS", "value": 0, "uom": 45},
         {"driver": "AC_OUT", "value": 0, "uom": 25},
         {"driver": "USB_OUT", "value": 0, "uom": 25},
         {"driver": "DC_OUT", "value": 0, "uom": 25},
@@ -122,11 +131,17 @@ class EcoFlowUnit(udi_interface.Node):
                                self.sn[-4:], len(q), sorted(q)[:ecoflow_api.NAMES_TO_LOG])
         else:
             self.setDriver("ST", int(round(soc)), force=force)
-        for driver, key in (("CPW", "out"), ("IN_WATTS", "in"), ("SOLAR_WATTS", "solar"),
-                            ("CHG_TIME", "chg"), ("DSG_TIME", "dsg")):
+        for driver, key in (("CPW", "out"), ("IN_WATTS", "in"), ("SOLAR_WATTS", "solar")):
             v = _num(q, [m[key]])
             if v is not None:
                 self.setDriver(driver, int(round(v)), force=force)
+        # EcoFlow reports time to full / time to empty in minutes; show hours and minutes.
+        for prefix, key in (("CHG", "chg"), ("DSG", "dsg")):
+            v = _num(q, [m[key]])
+            if v is not None:
+                hours, mins = split_minutes(v)
+                self.setDriver(prefix + "_HOURS", hours, force=force)
+                self.setDriver(prefix + "_MINS", mins, force=force)
         for which, driver in SWITCH_DRIVERS.items():
             v = _num(q, [m[which]])
             if v is not None:

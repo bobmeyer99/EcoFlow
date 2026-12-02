@@ -38,12 +38,24 @@
       ]
     },
     {
-      "id": "ef_minutes",
+      "id": "ef_hours",
+      "ranges": [
+        {
+          "uom": "20",
+          "min": 0,
+          "max": 9999,
+          "step": 1,
+          "prec": 0
+        }
+      ]
+    },
+    {
+      "id": "ef_mins",
       "ranges": [
         {
           "uom": "45",
           "min": 0,
-          "max": 99999,
+          "max": 59,
           "step": 1,
           "prec": 0
         }
@@ -128,14 +140,24 @@
           "editor": "ef_watts"
         },
         {
-          "id": "CHG_TIME",
-          "name": "Time to Full",
-          "editor": "ef_minutes"
+          "id": "CHG_HOURS",
+          "name": "Time to Full - Hours",
+          "editor": "ef_hours"
         },
         {
-          "id": "DSG_TIME",
-          "name": "Time to Empty",
-          "editor": "ef_minutes"
+          "id": "CHG_MINS",
+          "name": "Time to Full - Minutes",
+          "editor": "ef_mins"
+        },
+        {
+          "id": "DSG_HOURS",
+          "name": "Time to Empty - Hours",
+          "editor": "ef_hours"
+        },
+        {
+          "id": "DSG_MINS",
+          "name": "Time to Empty - Minutes",
+          "editor": "ef_mins"
         },
         {
           "id": "AC_OUT",
